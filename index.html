@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101018" />
+    <meta name="description" content="오늘의 날씨와 캠퍼스 분위기에 어울리는 음악을 발견해 보세요." />
+    <title>Weatherly — 오늘의 날씨, 오늘의 사운드</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#home" aria-label="Weatherly 홈">
+          <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 20.5a5.5 5.5 0 0 1 1-10.9A8.5 8.5 0 0 1 24.2 12a4.4 4.4 0 0 1 .3 8.8H7Z"/><path d="m12 17 2.2 2.4M19 16l2.1 2.3M16 22l1.4 1.6"/></svg></span>
+          <span class="brand-name">weatherly<span>.</span></span>
+        </a>
+        <div class="location-control">
+          <span class="live-dot"></span>
+          <span class="location-name" id="locationName">서울, 신촌</span>
+          <span class="location-divider"></span>
+          <span class="location-weather" id="locationWeather">날씨 불러오는 중</span>
+          <button class="icon-button location-button" id="locateButton" aria-label="현재 위치 사용" title="현재 위치 사용"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2"/></svg></button>
+        </div>
+        <div class="top-actions">
+          <button class="icon-button search-toggle" id="searchToggle" aria-label="장소 검색"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg></button>
+          <button class="avatar" id="profileButton" aria-label="내 프로필">M<span class="avatar-status"></span></button>
+        </div>
+        <form class="search-popover" id="searchForm" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6"/><path d="m16 16 4.5 4.5"/></svg>
+          <input id="cityInput" type="search" placeholder="도시 또는 캠퍼스 검색" autocomplete="off" />
+          <button type="submit">검색</button>
+        </form>
+      </header>
+
+      <main id="home">
+        <section class="welcome-row">
+          <div><p class="eyebrow"><span class="sparkle">✳</span> YOUR DAILY SOUNDTRACK</p><h1>오늘, 어떤 날씨를 <span>걷고 있나요?</span></h1><p class="welcome-copy">지금 이 순간의 공기와 기분에 어울리는 사운드를 골랐어요.</p></div>
+          <div class="date-pill"><span class="date-icon">◷</span><span id="todayLabel">오늘의 플레이리스트</span></div>
+        </section>
+
+        <section class="dashboard-grid" aria-label="오늘의 날씨와 음악">
+          <article class="weather-card glass-card" id="weatherCard">
+            <div class="card-topline"><span class="section-kicker">CAMPUS WEATHER</span><span class="updated-label"><span class="pulse"></span><span id="updatedLabel">실시간</span></span></div>
+            <div class="weather-main">
+              <div class="weather-temperature"><span id="temperature">--</span><span class="degree">°</span></div>
+              <div class="weather-summary"><div class="weather-symbol" id="weatherSymbol">☁</div><div><strong id="weatherText">날씨 확인 중</strong><span id="feelsLike">체감 --°</span></div></div>
+            </div>
+            <div class="weather-place"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span id="weatherPlace">연세대학교 캠퍼스</span><span class="place-separator">·</span><span id="weatherTime">오후</span></div>
+            <div class="weather-stats">
+              <div class="stat-item"><span class="stat-icon rain-icon">◉</span><span class="stat-label">강수 확률</span><strong id="rainChance">--%</strong></div>
+              <div class="stat-item"><span class="stat-icon humidity-icon">≈</span><span class="stat-label">습도</span><strong id="humidity">--%</strong></div>
+              <div class="stat-item"><span class="stat-icon wind-icon">⌁</span><span class="stat-label">바람</span><strong id="windSpeed">-- km/h</strong></div>
+            </div>
+            <div class="weather-foot"><span id="weatherFootnote">날씨에 어울리는 사운드를 찾고 있어요</span><span class="weather-orbit" aria-hidden="true">✳</span></div>
+          </article>
+
+          <article class="playlist-card glass-card" id="playlistCard">
+            <div class="playlist-art art-rain" id="playlistArt" aria-label="비 오는 창가 풍경의 앨범 아트워크">
+              <div class="art-grain"></div><div class="art-sun"></div><div class="art-horizon"></div><div class="art-moon"></div>
+              <div class="art-vinyl"><div class="vinyl-center"><span>W</span></div></div>
+              <div class="art-caption"><span>WEATHERLY SELECTS</span><strong id="artCaption">AFTER THE RAIN</strong></div>
+              <span class="art-index">No. <span id="issueNumber">027</span></span>
+            </div>
+            <div class="playlist-content">
+              <div class="playlist-meta"><span class="recommend-label"><span>✦</span> TODAY’S PICK</span><span class="playlist-duration" id="trackCount">12곡 · 38분</span></div>
+              <h2 id="playlistTitle">빗소리 사이,<br />나만의 작은 쉼표</h2>
+              <p id="playlistDescription">수업 끝난 오후, 창밖의 빗방울처럼 잔잔하게 번지는 인디 사운드.</p>
+              <div class="context-tags" id="contextTags"><span>#오후_공강</span><span>#비오는날_감성</span><span>#인디포크</span></div>
+              <div class="context-switcher" aria-label="상황 선택"><span>지금 나는</span><button class="context-chip active" data-context="walking">🚶 걷는 중</button><button class="context-chip" data-context="break">☕ 공강</button><button class="context-chip" data-context="study">📚 과제 중</button></div>
+              <div class="stream-actions">
+                <a class="stream-button youtube" id="youtubeButton" href="https://music.youtube.com/search?q=rainy+day+indie+playlist" target="_blank" rel="noopener noreferrer"><span class="youtube-mark">▶</span> YouTube Music <span class="external-arrow">↗</span></a>
+                <a class="stream-button spotify" id="spotifyButton" href="https://open.spotify.com/search/rainy%20day%20indie" target="_blank" rel="noopener noreferrer"><span class="spotify-mark">◉</span> Spotify <span class="external-arrow">↗</span></a>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="tracks-section" id="player">
+          <div class="section-heading"><div><p class="eyebrow">MADE FOR THIS MOMENT</p><h2>오늘의 트랙 <span class="track-total" id="visibleTrackCount">03</span></h2></div><button class="text-button" id="shuffleButton"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 3 4 4-4 4M4 7h2.5a5 5 0 0 1 4.2 2.3l2.6 4.4a5 5 0 0 0 4.2 2.3H20M16 17l4 4-4 4M4 17h2.5a5 5 0 0 0 4.2-2.3"/></svg> 셔플</button></div>
+          <div class="track-list" id="trackList" aria-live="polite"></div>
+        </section>
+
+        <section class="share-banner" id="share">
+          <div class="share-art" aria-hidden="true"><span>♫</span><i></i><b></b></div>
+          <div class="share-copy"><span class="share-kicker">SHARE YOUR WEATHER</span><h3>오늘의 무드를 친구에게 전해볼까요?</h3><p>날씨와 음악을 한 장의 카드로 공유해요.</p></div>
+          <button id="shareButton" class="share-button"><span>↗</span> 무드 공유하기</button>
+        </section>
+        <footer class="footer"><a class="brand footer-brand" href="#home"><span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M7 20.5a5.5 5.5 0 0 1 1-10.9A8.5 8.5 0 0 1 24.2 12a4.4 4.4 0 0 1 .3 8.8H7Z"/></svg></span><span class="brand-name">weatherly<span>.</span></span></a><span>날씨와 일상이 만나는 순간, 가장 어울리는 사운드.</span><span class="footer-note">MADE FOR SLOW MOMENTS · SEOUL</span></footer>
+      </main>
+
+      <nav class="bottom-nav" aria-label="주요 메뉴"><a class="nav-item active" href="#home"><span class="nav-icon">⌂</span><span>홈</span></a><a class="nav-item" href="#player"><span class="nav-icon">♫</span><span>플레이어</span></a><a class="nav-item" href="#share"><span class="nav-icon">◈</span><span>공유</span></a><button class="nav-item" id="navProfile"><span class="nav-icon">◯</span><span>마이</span></button></nav>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>
